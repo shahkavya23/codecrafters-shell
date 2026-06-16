@@ -16,8 +16,12 @@ public class Main {
         if(txt.equals("exit 0")){
             break;
         }
-
-        System.out.println(txt + ": command not found");
+        else if (txt.startsWith("echo ")) {
+            System.out.println(txt.substring(5));
+        }
+        else{
+            System.out.println(txt + ": command not found");
+        }
 
         }
 
