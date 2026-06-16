@@ -13,7 +13,11 @@ public class Main {
 
         String txt = sc.nextLine();
 
-        System.out.println(txt + ": " + "command not found");
+        if(txt.equals("exit 0")){
+            break;
+        }
+
+        System.out.println(txt + ": command not found");
 
         }
 
