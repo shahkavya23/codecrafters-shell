@@ -6,5 +6,11 @@ public class Main {
         // System.out.print("$ ");
 
         System.out.print("$ ");
+
+        Scanner sc = new Scanner(System.in);
+
+        String txt = sc.nextLine();
+
+        System.out.println(txt + ": " + "command not found");
     }
 }
