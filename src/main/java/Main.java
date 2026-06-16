@@ -13,7 +13,7 @@ public class Main {
 
         String txt = sc.nextLine();
 
-        if(txt.equals("exit 0")){
+        if(txt.startsWith("exit")){
             break;
         }
         else if (txt.startsWith("echo ")) {
