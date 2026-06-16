@@ -1,4 +1,5 @@
 import java.io.File;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -21,24 +22,19 @@ public class Main {
             else if (txt.startsWith("type ")){
                 String after_space = txt.substring(5);
 
-                // Step A: First, check if it is a built-in command
                 if(after_space.equals("echo") || after_space.equals("exit") || after_space.equals("type")){
                     System.out.println(after_space + " is a shell builtin");
                 }
-                // Step B: If not a built-in, search the computer's PATH
                 else {
                     String pathEnv = System.getenv("PATH");
                     
-                    // Make sure the PATH is not empty
                     if (pathEnv != null) {
                         String[] folders_path = pathEnv.split(":");
                         boolean isFound = false;
 
-                        // Look inside every folder
                         for(String folder : folders_path){
                             File file = new File(folder, after_space);
 
-                            // If the program is found, print it and stop looking
                             if(file.exists() && file.canExecute()){
                                 System.out.println(after_space + " is " + file.getAbsolutePath());
                                 isFound = true;
@@ -46,7 +42,6 @@ public class Main {
                             }
                         }
 
-                        // If we checked all folders and found nothing
                         if(!isFound){
                             System.out.println(after_space + ": not found");
                         }
@@ -55,9 +50,28 @@ public class Main {
                     }
                 }
             }
-            // 4. Handle anything else
-            else{
-                System.out.println(txt + ": command not found");
+            // 4. Run external programs!
+            else {
+                // Chop the text into an array of words
+                String[] commandArgs = txt.split(" ");
+                
+                try {
+                    // Create the robot and give it the words
+                    ProcessBuilder pb = new ProcessBuilder(commandArgs);
+                    
+                    // Connect the output to our screen
+                    pb.inheritIO();
+                    
+                    // Start the program
+                    Process process = pb.start();
+                    
+                    // Wait for it to finish
+                    process.waitFor();
+                    
+                } catch (IOException e) {
+                    // If the program is not found or fails to start
+                    System.out.println(txt + ": command not found");
+                }
             }
         }
     }
