@@ -25,7 +25,7 @@ public class Main {
             else if (txt.startsWith("type ")){
                 String after_space = txt.substring(5);
 
-                if(after_space.equals("echo") || after_space.equals("exit") || after_space.equals("type")){
+                if(after_space.equals("echo") || after_space.equals("exit") || after_space.equals("type") || after_space.equals("pwd")){
                     System.out.println(after_space + " is a shell builtin");
                 }
                 else {
