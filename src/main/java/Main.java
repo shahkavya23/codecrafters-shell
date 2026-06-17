@@ -18,6 +18,9 @@ public class Main {
             else if (txt.startsWith("echo ")) {
                 System.out.println(txt.substring(5));
             }
+            else if (txt.startsWith("pwd")){
+                System.out.println(System.getProperty("user.dir"));
+            }
             // 3. Check for type
             else if (txt.startsWith("type ")){
                 String after_space = txt.substring(5);
