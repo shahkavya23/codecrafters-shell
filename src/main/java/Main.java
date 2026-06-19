@@ -16,7 +16,11 @@ public class Main {
             }
             // 2. Check for echo
             else if (txt.startsWith("echo ")) {
-                System.out.println(txt.substring(5));
+                String print_txt = txt.substring(5);
+
+                if(print_txt.startsWith("'") && print_txt.endsWith("'")){
+                    System.out.println(print_txt.substring(1,print_txt.length()-1));
+                }
             }
             else if (txt.startsWith("pwd")){
                 System.out.println(System.getProperty("user.dir"));
@@ -26,7 +30,7 @@ public class Main {
                 File folder;
 
                 if (path.startsWith("~")){
-                    String expandedPath =  path.replaceFirst("~" , System.getenv("HOME"));
+                    String expandedPath =  path.replaceFirst("~" , System.getenv("HOME")    );
                     folder =  new File(expandedPath);
                 }
                 else if (path.startsWith("/")) {
