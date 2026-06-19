@@ -21,6 +21,18 @@ public class Main {
             else if (txt.startsWith("pwd")){
                 System.out.println(System.getProperty("user.dir"));
             }
+            else if (txt.startsWith("cd ")){
+                String path =  txt.substring(3);
+
+                File folder =   new File(path);
+
+                if(folder.exists()){
+                    System.setProperty("user.dir" , path);
+                }
+                else{
+                    System.out.println("cd: " + path + ": No such file or directory");
+                }
+            }
             // 3. Check for type
             else if (txt.startsWith("type ")){
                 String after_space = txt.substring(5);
