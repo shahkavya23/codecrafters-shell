@@ -24,10 +24,10 @@ public class Main {
             else if (txt.startsWith("cd ")){
                 String path =  txt.substring(3);
 
-                File folder =   new File(path);
+                File folder =   new File(System.getProperty("user.dir") , path);
 
                 if(folder.exists()){
-                    System.setProperty("user.dir" , path);
+                    System.setProperty("user.dir" , folder.getCanonicalPath());
                 }
                 else{
                     System.out.println("cd: " + path + ": No such file or directory");
