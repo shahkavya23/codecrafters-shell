@@ -26,7 +26,7 @@ public class Main {
                 File folder;
 
                 if (path.startsWith("~")){
-                    String expandedPath =  path.replaceFirst("~" , System.getProperty("user.home"));
+                    String expandedPath =  path.replaceFirst("~" , System.getenv("HOME"));
                     folder =  new File(expandedPath);
                 }
                 else if (path.startsWith("/")) {
