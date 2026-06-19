@@ -16,15 +16,36 @@ public class Main {
             }
             // 2. Check for echo
             else if (txt.startsWith("echo ")) {
-                String print_txt = txt.substring(5);
+                String input = txt.substring(5);
+                StringBuilder result = new StringBuilder();
+                boolean inSingleQuotes = false;
+                boolean lastWasSpace = false;
 
-                if(print_txt.startsWith("'") && print_txt.endsWith("'")){
-                    System.out.println(print_txt.substring(1,print_txt.length()-1));
+                // Read the text exactly one letter at a time
+                for (int i = 0; i < input.length(); i++) {
+                    char c = input.charAt(i);
+
+                    // Turn the quote switch on or off
+                    if (c == '\'') {
+                        inSingleQuotes = !inSingleQuotes;
+                        lastWasSpace = false;
+                    } 
+                    // Handle spaces outside of quotes
+                    else if (c == ' ' && !inSingleQuotes) {
+                        if (!lastWasSpace) {
+                            result.append(' ');
+                            lastWasSpace = true;
+                        }
+                    } 
+                    // Print all other normal letters
+                    else {
+                        result.append(c);
+                        lastWasSpace = false;
+                    }
                 }
-                else {
-                    // Replace multiple spaces with a single space, and trim the edges
-                    System.out.println(print_txt.replaceAll("\\s+", " ").trim());
-                }
+                
+                // Print the final result and remove floating edges
+                System.out.println(result.toString().trim());
             }
             else if (txt.startsWith("pwd")){
                 System.out.println(System.getProperty("user.dir"));
