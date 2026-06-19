@@ -21,6 +21,10 @@ public class Main {
                 if(print_txt.startsWith("'") && print_txt.endsWith("'")){
                     System.out.println(print_txt.substring(1,print_txt.length()-1));
                 }
+                else {
+                    // Replace multiple spaces with a single space, and trim the edges
+                    System.out.println(print_txt.replaceAll("\\s+", " ").trim());
+                }
             }
             else if (txt.startsWith("pwd")){
                 System.out.println(System.getProperty("user.dir"));
