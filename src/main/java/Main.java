@@ -23,8 +23,17 @@ public class Main {
             }
             else if (txt.startsWith("cd ")){
                 String path =  txt.substring(3);
+                File folder;
 
-                File folder =   new File(System.getProperty("user.dir") , path);
+
+                if (path.startsWith("/")) {
+                    folder = new File(path);
+                } 
+                // Step 2: Otherwise, it is a Relative Path
+                else {
+                    folder = new File(System.getProperty("user.dir"), path);
+                }
+
 
                 if(folder.exists()){
                     System.setProperty("user.dir" , folder.getCanonicalPath());
