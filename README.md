@@ -1,7 +1,4 @@
-[![progress-banner](https://backend.codecrafters.io/progress/shell/d7f4f0bf-a793-40da-b3ec-beedde875f9a)](https://app.codecrafters.io/users/shahkavya23?r=2qF)
 
-This is a starting point for Java solutions to the
-["Build Your Own Shell" Challenge](https://app.codecrafters.io/courses/shell/overview).
 
 In this challenge, you'll build your own POSIX compliant shell that's capable of
 interpreting shell commands, running external programs and builtin commands like
