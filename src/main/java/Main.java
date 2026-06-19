@@ -25,8 +25,11 @@ public class Main {
                 String path =  txt.substring(3);
                 File folder;
 
-
-                if (path.startsWith("/")) {
+                if (path.startsWith("~")){
+                    String expandedPath =  path.replaceFirst("~" , System.getProperty("user.home"));
+                    folder =  new File(expandedPath);
+                }
+                else if (path.startsWith("/")) {
                     folder = new File(path);
                 } 
                 // Step 2: Otherwise, it is a Relative Path
